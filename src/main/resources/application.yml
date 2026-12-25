@@ -1,0 +1,28 @@
+server:
+  port: 8300
+  tomcat:
+    accept-count: 1000
+    max-connections: 10000
+    max-keep-alive-requests: -1
+    max-swallow-size: -1
+  max-http-request-header-size: 64KB
+spring:
+  application:
+    name: hotel-api
+  datasource:
+    url: jdbc:postgresql://localhost:5440/hotel
+    username: postgres
+    password: bench
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.graphql.GraphQlAutoConfiguration,org.springframework.boot.autoconfigure.graphql.servlet.GraphQlWebMvcAutoConfiguration
+  codec:
+    max-in-memory-size: 16MB
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
